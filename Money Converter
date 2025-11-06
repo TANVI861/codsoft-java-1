@@ -1,0 +1,42 @@
+import java.util.Scanner;
+
+public class SimpleCurrencyConverter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Supported currencies
+        System.out.println("Supported currencies: USD, INR, EUR");
+
+        // Get user input
+        System.out.print("Enter base currency: ");
+        String base = sc.nextLine().toUpperCase();
+
+        System.out.print("Enter target currency: ");
+        String target = sc.nextLine().toUpperCase();
+
+        System.out.print("Enter amount to convert: ");
+        double amount = sc.nextDouble();
+
+        double rate = getExchangeRate(base, target);
+
+        if (rate == 0.0) {
+            System.out.println("Conversion rate not available for selected currencies.");
+        } else {
+            double converted = amount * rate;
+            System.out.printf("%.2f %s = %.2f %s\n", amount, base, converted, target);
+        }
+
+        sc.close();
+    }
+
+    // Method to return hardcoded exchange rates
+    public static double getExchangeRate(String base, String target) {
+        if (base.equals("USD") && target.equals("INR")) return 83.0;
+        if (base.equals("INR") && target.equals("USD")) return 0.012;
+        if (base.equals("USD") && target.equals("EUR")) return 0.93;
+        if (base.equals("EUR") && target.equals("USD")) return 1.08;
+        if (base.equals("INR") && target.equals("EUR")) return 0.011;
+        if (base.equals("EUR") && target.equals("INR")) return 89.0;
+        return 0.0; // Unsupported conversion
+    }
+}
